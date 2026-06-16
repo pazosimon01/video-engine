@@ -1,0 +1,11 @@
+{ "speaker":"speaker.mp4","fps":60,"durationInFrames":540,"brollsOnly":false,
+ "items":[
+  {"id":"i1","kind":"badge","start":0.3,"duration":1.7,"text":"FDA","position":"top","sfx":"tick"},
+  {"id":"i2","kind":"fullscreen","start":0.2,"duration":2.0,"text":"ESTANCADO","sub":"en el mismo punto","sfx":"whoosh"},
+  {"id":"i3","kind":"testimonial","start":2.4,"duration":1.4,"src":"member.png","text":"CAMBIÓ MI VIDA","sfx":"whoosh"},
+  {"id":"i4","kind":"slam","start":4.0,"duration":1.0,"text":"REBELDE","sfx":"bass"},
+  {"id":"i5","kind":"caption","start":5.1,"duration":1.0,"text":"no es disciplina","position":"bottom"},
+  {"id":"i6","kind":"counter","start":5.1,"duration":1.6,"from":0,"to":200000,"prefix":"+","text":"seguidores","position":"center"},
+  {"id":"i7","kind":"phone","start":6.9,"duration":1.9,"src":"screen.mp4","sfx":"lock"},
+  {"id":"i8","kind":"strike","start":4.0,"duration":1.0,"text":"$5.000","sub":"una fracción","position":"lower-third"}
+ ]}

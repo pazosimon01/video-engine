@@ -1,0 +1,6 @@
+{ "voiceover":"voiceover.mp3","fps":30,"durationInFrames":180,
+ "slides":[
+  {"id":"hero","type":"hero","start":0,"duration":2,"callout":"PRIVATE BRIEFING","headline":"El sistema que cambió todo","subhead":"En los próximos 10 minutos"},
+  {"id":"s1","type":"verbatim","start":2,"duration":2,"text":"La diferencia real es la **toma de acción** y ganar **$1.000** al mes."},
+  {"id":"s2","type":"whofor","start":4,"duration":2,"forList":["Quiere resultados reales","Está dispuesto a actuar"],"notForList":["Busca magia","No quiere esforzarse"]}
+ ]}

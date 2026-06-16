@@ -1,0 +1,30 @@
+{
+  "name": "video-engine",
+  "version": "1.0.0",
+  "description": "Code-driven video production: 9:16 B-roll shorts + 16:9 VSL slideshows (Remotion + FFmpeg + Whisper)",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:main": "remotion render BRollVideo output/MainVideo.mp4",
+    "render:brolls": "remotion render BRollsOnly output/BRolls.mp4",
+    "render:vsl": "remotion render VSLSlideshow output/VSL.mp4",
+    "broll": "node scripts/build_broll.mjs",
+    "vsl": "node scripts/build_vsl.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.478",
+    "@remotion/google-fonts": "4.0.478",
+    "@remotion/media-utils": "4.0.478",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.478",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "typescript": "5.5.4"
+  },
+  "remotion": {
+    "entry": "src/index.ts"
+  }
+}

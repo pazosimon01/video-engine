@@ -1,0 +1,24 @@
+node_modules/
+output/
+input/
+.DS_Store
+# media de entrada/trabajo (no versionar binarios pesados)
+public/*.mp4
+public/*.mov
+public/*.webm
+public/*.png
+public/*.jpg
+public/*.jpeg
+public/*.wav
+public/voiceover.mp3
+public/avatar.mp4
+public/speaker.mp4
+# manifests generados (se regeneran)
+manifests/words.json
+manifests/vo_words.json
+manifests/cuts.json
+manifests/script.txt
+manifests/slides.json
+manifests/vsl.json
+manifests/broll.json
+manifests/sc_words.json
