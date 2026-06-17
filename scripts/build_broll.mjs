@@ -21,7 +21,7 @@ fs.mkdirSync(path.join(ROOT, 'manifests'), {recursive: true});
 
 // 1) speaker -> public/ (transcode a H.264 por compatibilidad de render)
 console.log('› preparando speaker…');
-sh(`ffmpeg -v error -y -i "${video}" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k public/speaker.mp4`);
+sh(`ffmpeg -v error -y -i "${video}" -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k public/speaker.mp4`);
 const dur = parseFloat(shq(`ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 public/speaker.mp4`).trim());
 const fps = 60;
 
@@ -35,11 +35,13 @@ console.log('› detectando cortes…');
 try { sh(`node scripts/detect_cuts.mjs public/speaker.mp4 manifests/cuts.json`); } catch {}
 const cuts = fs.existsSync(path.join(ROOT, 'manifests/cuts.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'manifests/cuts.json'))) : [];
 
-const findTrigger = (phrase) => {
+const W = words.map((w) => norm(w.text));
+const findTrigger = (phrase, after = 0) => {
   const target = phrase.split(/\s+/).map(norm).filter(Boolean);
-  const W = words.map((w) => norm(w.text));
-  for (let i = 0; i <= W.length - target.length; i++)
-    if (target.every((t, j) => W[i + j].includes(t) || t.includes(W[i + j]))) return words[i].start;
+  for (let i = 0; i <= W.length - target.length; i++) {
+    if (words[i].start < after) continue;
+    if (target.every((t, j) => W[i + j] === t)) return words[i].start; // match EXACTO de la secuencia
+  }
   return null;
 };
 const snap = (s) => { for (const c of cuts) if (c <= s && s - c <= 0.25) return c; return s; };
@@ -48,9 +50,11 @@ const snap = (s) => { for (const c of cuts) if (c <= s && s - c <= 0.25) return 
 let items = [];
 if (triggersPath && fs.existsSync(triggersPath)) {
   const triggers = JSON.parse(fs.readFileSync(triggersPath));
+  let cursor = 0;
   items = triggers.map((t, i) => {
-    const at = t.start ?? findTrigger(t.phrase ?? t.text ?? '');
+    const at = t.start ?? findTrigger(t.phrase ?? t.text ?? '', cursor);
     if (at == null) { console.warn(`  ⚠ trigger no encontrado: "${t.phrase ?? t.text}"`); return null; }
+    cursor = at + 0.05; // siguiente trigger se busca después de éste (orden del guion)
     return {id: `it${i}`, kind: t.kind ?? 'overlay', start: +snap(at).toFixed(3), duration: t.duration ?? 2.2,
       text: t.text, sub: t.sub, src: t.src, to: t.to, from: t.from, prefix: t.prefix, suffix: t.suffix,
       position: t.position, sfx: t.sfx ?? (t.kind === 'slam' ? 'bass' : t.kind === 'fullscreen' ? 'whoosh' : 'none')};

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, Video, staticFile, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, OffthreadVideo, staticFile, useVideoConfig} from 'remotion';
 import {VSLProps} from './vslTypes';
 import {VerbatimSlide, HeroSlide, WhoForSlide} from './components/Slides';
 
@@ -22,7 +22,7 @@ export const VSLSlideshow: React.FC<VSLProps> = ({voiceover, slides, avatar}) =>
       })}
       {avatar && (
         <div style={{position: 'absolute', right: 60, bottom: 60, width: 320, height: 320, borderRadius: '50%', overflow: 'hidden', border: '4px solid rgba(255,255,255,.85)', boxShadow: '0 20px 60px rgba(0,0,0,.6)'}}>
-          <Video src={staticFile(avatar)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          <OffthreadVideo src={staticFile(avatar)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         </div>
       )}
     </AbsoluteFill>

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Video, Audio, staticFile, Sequence} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, staticFile} from 'remotion';
 import {BRollProps} from './brollTypes';
 import {BRollItemRenderer} from './BRollItemRenderer';
 
@@ -16,7 +16,7 @@ export const BRollVideo: React.FC<BRollProps> = ({speaker, items, brollsOnly}) =
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {/* Hablante (oculto en modo brolls-only) */}
       {!brollsOnly && speaker && (
-        <Video src={staticFile(speaker)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        <OffthreadVideo src={staticFile(speaker)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       )}
       {/* Covers (full-screen / phone / testimonial) */}
       {items.map((item, i) => COVERS.has(item.kind)

@@ -1,5 +1,5 @@
 import React from 'react';
-import {useCurrentFrame, useVideoConfig, spring, interpolate, Img, Video, staticFile} from 'remotion';
+import {useCurrentFrame, useVideoConfig, spring, interpolate, Img, OffthreadVideo, staticFile} from 'remotion';
 import {BRAND} from '../../lib/brand';
 import {CinematicBG} from './CinematicBG';
 import {BRollItem} from '../brollTypes';
@@ -18,7 +18,7 @@ export const FullScreenBRoll: React.FC<{item: BRollItem; seed?: number}> = ({ite
       {item.src && (
         <div style={{position: 'absolute', inset: 0, transform: `scale(${kb})`}}>
           {isVideo
-            ? <Video src={staticFile(item.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} muted />
+            ? <OffthreadVideo src={staticFile(item.src)} style={{width: "100%", height: "100%", objectFit: "cover"}} muted />
             : <Img src={staticFile(item.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}
           <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(transparent 55%, rgba(0,0,0,.6))'}} />
         </div>
